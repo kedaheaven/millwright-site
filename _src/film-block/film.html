@@ -1,0 +1,25 @@
+<section class="film" id="film" aria-labelledby="film-h">
+  <div class="wrap">
+    <div class="film-head">
+      <h2 id="film-h" class="rv">The same week, on film.</h2>
+      <p class="meta">{{SHORT}}, with sound</p>
+    </div>
+    <div class="film-box">
+      <div class="film-frame">
+        <img src="/assets/film-poster.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+        <video controls playsinline preload="none" poster="/assets/film-poster.jpg" aria-label="The example week as a short film: {{LONG}}, with sound and captions">
+          <source src="/assets/film-720.mp4" type="video/mp4" media="(max-width: 899px)">
+          <source src="/assets/film-1080.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="film-play" aria-label="Play the film: {{LONG}}, with sound"><span class="btn btn-amber"><span class="lbl">Play the film</span></span></button>
+      </div>
+    </div>
+    <div class="film-foot">
+      <p class="promise">If I can't find at least five hours a week of manual work I can help you get rid of, you pay nothing.</p>
+      <div class="cta">
+        <a class="btn btn-amber" href="/book/">Book a free 20-minute intro call</a>
+      </div>
+    </div>
+  </div>
+</section>
+

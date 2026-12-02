@@ -1,0 +1,50 @@
+/* ---------- the film: the example week, filmed ---------- */
+/* Nothing of the film is fetched until the reader presses play. Without the script the browser's own
+   controls sit on the still; with it the still carries one button, and the controls arrive with the film. */
+.film{background:var(--ink);padding-bottom:64px}
+.film-head{padding-top:30px;border-top:1px solid var(--rule)}
+.film h2{font-size:clamp(2.2rem,8.6vw,3.4rem);line-height:.94;color:var(--bone)}
+/* the running time sits under the heading, on the heading's left edge, at every width */
+.film .meta{margin-top:10px;font-family:var(--mono);font-size:.86rem;color:var(--mute);letter-spacing:.01em}
+/* on a phone the picture runs edge to edge: every pixel of width goes to the film */
+.film-box{position:relative;margin:20px calc(var(--gutter) * -1) 0}
+.film-frame{position:relative;aspect-ratio:16/9;background:var(--ink-2);overflow:hidden}
+.film-frame img,.film-frame video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.film-frame img{object-fit:cover}
+.film-frame video{object-fit:contain}
+.film-play{display:none;position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.film.ready .film-play:not([hidden]){display:block}
+/* The still has a caption burned in along its foot, starting about a third of the way across. Up to 899 px the
+   button is the amber square alone (52 px on a phone, growing to 64 px on a tablet), which stays well left of the
+   caption. Its words return at 900 px, where the frame is wide enough to hold them clear of the caption. */
+.film-play .btn{position:absolute;left:clamp(12px,2.6vw,30px);bottom:clamp(12px,2.6vw,30px);display:flex;align-items:center;justify-content:center;gap:.75em;padding:0;width:clamp(52px,8.6vw,64px);height:clamp(52px,8.6vw,64px)}
+.film-play .lbl{display:none}
+.film-play .btn::before{content:"";flex:none;border-style:solid;border-width:.42em 0 .42em .72em;border-color:transparent transparent transparent currentColor}
+.film-play:hover .btn{background:var(--amber-hi)}
+.film-play:focus-visible{outline-offset:-6px}
+.film-foot{margin-top:24px;display:grid;gap:18px}
+.film .promise{font-size:1.1rem;font-weight:600;color:var(--bone);max-width:31em}
+.film .cta{margin-top:0}
+@media (min-width:600px){
+  /* from a tablet up the film sits inside the page, in the corner marks the portrait wears */
+  .film-box{margin-inline:0;padding:12px}
+  .film-box::before,.film-box::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--amber);pointer-events:none}
+  .film-box::before{left:0;top:0;border-right:0;border-bottom:0}
+  .film-box::after{right:0;bottom:0;border-left:0;border-top:0}
+  .film-frame{outline:1px solid var(--rule)}
+  .film-play .btn::before{font-size:1.2em}
+}
+@media (min-width:900px){
+  .film{padding-bottom:104px}
+  .film-head{padding-top:44px}
+  .film h2{font-size:clamp(2.6rem,4.4vw,3.9rem)}
+  .film .meta{margin-top:16px;font-size:1.05rem}
+  .film-box{margin-top:28px}
+  .film-play .btn{padding:16px 26px;width:auto;height:auto}
+  .film-play .btn::before{font-size:1em}
+  .film-play .lbl{display:inline}
+  .film-foot{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:48px;margin-top:30px}
+  .film .promise{font-size:1.18rem}
+}
+/* ---------- end of the film ---------- */
+
