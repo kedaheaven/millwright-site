@@ -11,17 +11,17 @@
 ## The offer
 
 - Name: the AI Reality Check.
-- Price: $999. $499 for the first five clients. Fixed, and invoiced after the review call, never on signing.
+- Price: $999, fixed. $499 for the next five clients. Nothing is paid on signing; a pay link is sent only if the client says, after reading the report, that Kevin found the hours.
 - What it is: a 45 to 60 minute conversation about how the company's week runs, then a written report of the manual work found (hours a week per job and one of five answers for each: stop doing it, buy a tool, have Kevin set one up, build, or leave it alone), then a 30-minute review call.
-- Guarantee: if Kevin can't find at least five hours a week of manual work he can help the client get rid of, the client pays nothing. The client judges that at the review call and keeps the report either way.
-- Who it is for: owners of companies with 10 to 100 people, especially those already on Microsoft 365. It works whatever software the company runs.
+- Guarantee: if Kevin can't find at least five hours a week of manual work he can help the client get rid of, the client pays nothing. The client judges that after reading the report, on the review call or by email, and keeps the report either way. If Kevin's own count is under five hours, he does not ask and nothing is owed.
+- Who it is for: owners of companies with 10 to 100 people. The Reality Check works whatever software the company runs.
 
 ## Building
 
-- Kevin builds only when one job takes at least 15 to 20 hours a week by hand.
-- Builds are agent-first on Microsoft Power Platform: AI works the routine cases and hands people the exceptions. They live in the client's own Microsoft 365 and the client owns the source.
+- Kevin recommends a build only when one job takes at least 15 to 20 hours a week by hand.
+- Builds are agent-first: AI works the routine cases and hands people the exceptions. Kevin builds on the platform the client's business already runs on, once he can monitor what he builds there; until he can, the client gets a setup, a process design or a referral instead. Builds live in the client's own systems and the client owns the source.
 - Below that bar he names an off-the-shelf product and takes no commission, referral fee or cut, or sets one up himself for a fixed price.
-- Data: the Reality Check needs no access to the client's systems. What he builds lives in the client's Microsoft 365 and he keeps no copy of client data. If a job would use an AI model outside Microsoft's, part of what it reads leaves that boundary; that is disclosed in writing first and the client's own admin switches it on, or it is not used.
+- Data: the Reality Check needs no access to the client's systems. The call is recorded and transcribed and an AI tool drafts the report from the transcript, which Kevin reviews; the recording and transcript are kept by Kevin and deleted 30 days after the review call. What he builds lives in the client's own systems. If a build would use an AI model run outside the cloud the client's own systems run in, that is named in writing first and the client's own admin switches it on, or it is not used.
 - Not offered: IT support (laptops, email accounts, passwords, networks).
 
 ## The free calculator, and its method
@@ -44,6 +44,6 @@ These rates are practitioner judgment at the conservative end of each range, not
 
 - [Home](https://millwright.works/): AI and automation, the AI Reality Check, the guarantee, and an example week (an illustration, not a client).
 - [Is it worth fixing?](https://millwright.works/worth-fixing/): the free calculator above.
-- [Which manual jobs are worth automating?](https://millwright.works/which-jobs/): a guide for owners. The short answer: the jobs somebody uses, that mostly go straight through, and that would give back enough hours to be worth changing how people work; most of the time the fix is a tool to buy or one set up properly, not new software, and Kevin builds only when one job takes at least 15 to 20 hours a week by hand. It covers the five kinds of manual work with the share of each that comes off, why messy input is fixed first, and the lines between stopping a job, leaving it alone, buying a tool, setting one up and building, in the order the calculator checks them.
+- [Which manual jobs are worth automating?](https://millwright.works/which-jobs/): a guide for owners. The short answer: the jobs somebody uses, that mostly go straight through, and that would give back enough hours to be worth changing how people work; most of the time the fix is a tool to buy or one set up properly, not new software, and Kevin recommends a build only when one job takes at least 15 to 20 hours a week by hand. It covers the five kinds of manual work with the share of each that comes off, why messy input is fixed first, and the lines between stopping a job, leaving it alone, buying a tool, setting one up and building, in the order the calculator checks them.
 - [Book a free 20-minute intro call](https://millwright.works/book/): the booking form. It shows the open times in the visitor's own time zone, with Kevin's Eastern time beside each, and asks for a name and an email address (company and one line about the job are optional). It needs JavaScript; an agent that cannot run it can use the Microsoft booking link above, or email.
 - [Privacy](https://millwright.works/privacy/): what the site collects.

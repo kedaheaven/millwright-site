@@ -339,11 +339,6 @@ select{max-width:24em}
 .pricetag{margin-top:22px;display:flex;align-items:flex-end;flex-wrap:wrap;gap:24px 26px}
 .pricetag .amt{font-family:var(--display);font-weight:800;font-stretch:62%;font-size:clamp(5.4rem,26vw,8rem);line-height:.8;letter-spacing:-.03em;color:var(--ink)}
 .contact .terms{margin-top:16px;max-width:34em;color:var(--ink);font-size:1rem;line-height:1.45}
-.stamp{position:relative;flex:none;margin:0 0 4px 6px;display:block;font-family:var(--mono);font-weight:500;font-size:.9rem;line-height:1.3;letter-spacing:.05em;text-transform:uppercase;color:var(--amber-deep);background:var(--bone-2);
-  border:3px solid var(--amber-deep);outline:1px solid var(--amber-deep);outline-offset:-8px;padding:12px 15px 11px;max-width:12.4em;transform:rotate(-7deg);
-  -webkit-mask-image:var(--grain);
-  mask-image:var(--grain)}
-.stamp b{font-weight:500;font-size:2em;line-height:1;margin-bottom:2px;display:block;letter-spacing:.02em}
 .cta{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .or{font-size:.95rem;color:var(--mute-paper)}
 .or a{white-space:nowrap;color:var(--ink)}
@@ -623,7 +618,7 @@ footer{background:var(--ink);color:var(--mute);border-top:1px solid var(--rule)}
           <div class="limits-box">
             <h3>What this page doesn't know</h3>
             <ul class="limits">
-              <li><strong>It's one job.</strong> The five hours a week I guarantee to find is rarely in one place: twenty minutes here, forty there, across four people.</li>
+              <li><strong>It's one job.</strong> The time you can win back is usually spread across your week: twenty minutes here, forty there, across four people. The reality check looks for every piece and adds them up.</li>
               <li><strong>You gave me the numbers.</strong> I didn't watch the work. If the timing is a feel, count it for two weeks before spending anything.</li>
               <li><strong>I haven't looked for the product.</strong> The price would be stale by the time you read it, and choosing one means knowing what else you run.</li>
               <li><strong>The reduction rates are practitioner judgment, not measurement.</strong> They're the $999 report's, at the conservative end of each range. When they're measured, I'll change the numbers here and say so.</li>
@@ -641,7 +636,7 @@ footer{background:var(--ink);color:var(--mute);border-top:1px solid var(--rule)}
       <div class="handoff" id="handoff" role="region" aria-labelledby="ho-h">
         <h2 id="ho-h">That was one job.</h2>
         <p class="ho-line" id="hoLine"></p>
-        <p class="ho-terms">The AI Reality Check counts your whole week. $999. $499 for my first five clients. If I can't find at least five hours a week of manual work I can help you get rid of, you pay nothing.</p>
+        <p class="ho-terms">The AI Reality Check counts your whole week. $999. $499 for my next five clients. If I can't find at least five hours a week of manual work I can help you get rid of, you pay nothing.</p>
         <div class="ho-fig" id="hoFig">
           <div class="ho-axis mono-label"><span>This job: <b id="hoJob"></b> h a week</span><span class="ho-end">5 h</span></div>
           <div class="ho-track" aria-hidden="true"><i id="hoFill"></i></div>
@@ -679,8 +674,8 @@ footer{background:var(--ink);color:var(--mute);border-top:1px solid var(--rule)}
     <div class="wrap">
       <div>
         <h2>The AI Reality Check.</h2>
-        <p class="pricetag"><span class="amt">$999</span><span class="sr-only">, or </span><span class="stamp"><b>$0</b> if I can't find five hours a week</span></p>
-        <p class="terms">$999. $499 for my first five clients. If I can't find at least five hours a week of manual work I can help you get rid of, you pay nothing.</p>
+        <p class="pricetag"><span class="amt">$999</span></p>
+        <p class="terms">$999. $499 for my next five clients. If I can't find at least five hours a week of manual work I can help you get rid of, you pay nothing.</p>
       </div>
       <div class="cta">
         <a class="btn btn-ink" href="/book/">Book a free 20-minute intro call</a>
@@ -935,8 +930,8 @@ function render(d){
       'most expensive way to be helpful.</p>'+
       '<p>And notice what just happened: a job nobody needed sat in your week until somebody asked '+
       'one question about it. <strong>The reality check asks that question about everything your '+
-      'team does by hand</strong> — and the jobs people <em>are</em> waiting for, the ones that '+
-      'can\'t just stop, are where the five hours a week I guarantee to find actually live.</p>';
+      'team does by hand.</strong> Some of it can stop, like this one. The jobs people <em>are</em> waiting for, the ones that '+
+      'can\'t just stop, are where the report does its work: every fix it names comes with the hours it takes off, what it costs to run, and where to start.</p>';
   }
 
   else if (d.v === 'INPUT'){
@@ -986,11 +981,11 @@ function render(d){
           'about the new way. <strong>I\'d rather tell you that now than sell you a fix that costs '+
           'more than the problem</strong> — and that answer doesn\'t change when the report is '+
           'paid for.</p>'+
-          '<p>What it tells you is where the value actually is. <strong>You just priced the one job '+
-          'you could see. The five hours a week I guarantee to find is rarely in one place</strong> — '+
-          'it\'s twenty minutes here and forty there, across four people, which is exactly why '+
-          'nobody has ever added it up. Adding it up across your whole week is the reality check, '+
-          'and if the total comes in under five hours, you don\'t pay for it.</p>');
+          '<p>What it tells you is where to look next. <strong>You just priced the one job '+
+          'you could see. The rest of your week is where the time usually is:</strong> '+
+          'twenty minutes here and forty there, across four people, which is exactly why '+
+          'nobody has ever added it up. The reality check adds it up across your whole week, '+
+          'puts every fix in order of the hours it takes off, and tells you which one to start with.</p>');
   }
 
   else if (d.v === 'BUY'){
@@ -1060,8 +1055,8 @@ function render(d){
       'working year — at the rate below, this is the biggest number this page can produce, and '+
       'getting even most of it back changes somebody\'s entire job description. It clears the bar '+
       'I build at, and almost nothing clears it. A build costs a tenth of what it takes off in its first year. <strong>A job '+
-      'this size is what an agent-first system on the Power Platform is for:</strong> an agent works '+
-      'the standard cases itself, your people get the exceptions, it lives in your tenant and you '+
+      'this size is what an agent-first system is for:</strong> an agent works '+
+      'the standard cases itself, your people get the exceptions, it lives in your own systems and you '+
       'own the source. But before anyone builds you anything — me included — four more things have '+
       'to be true, and in my experience they don\'t all hold:</p>'+
       '<ol>'+
@@ -1074,8 +1069,8 @@ function render(d){
       '<li><strong>Somebody at your company will own it after it\'s built.</strong> Software with no '+
       'owner degrades quietly and then the client blames the builder, correctly. That costs money '+
       'every month, forever.</li>'+
-      '<li><strong>You\'re on Microsoft 365.</strong> It\'s the only thing I build on. If you\'re on '+
-      'Google or something else, nothing above changes. It just isn\'t me who builds it.</li>'+
+      '<li><strong>I can monitor it where you already run.</strong> I build on the platform your business already runs on, once I can monitor what I build there. If I can\'t yet, '+
+      'nothing above changes, and the report names another route: a setup, a process design, or someone who builds there.</li>'+
       '</ol>'+
       '<p>And the line I\'d rather you heard from me now than found out later: <strong>if a $60 a '+
       'month product does 80% of this, building the 100% version is malpractice</strong>, and the '+
@@ -1195,7 +1190,7 @@ function render(d){
     '',
     '',
     'That was one job. The AI Reality Check counts the whole week.',
-    '$999. $499 for my first five clients.',
+    '$999. $499 for my next five clients.',
     '"If I can\'t find at least five hours a week of manual work I can help you get rid of, you pay nothing."',
     'millwright.works/book - kevin@millwright.works'
   ].join('\n');

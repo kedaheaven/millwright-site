@@ -311,19 +311,11 @@ section.paper::before{content:"";position:absolute;left:0;right:0;top:0;height:1
 .paper .sub{margin-top:12px;color:var(--mute-paper);font-size:1.08rem}
 .paper .after{margin-top:6px;color:var(--mute-paper)}
 
-/* the stamp is a flex item beside the price, or under it when the line is too narrow: it never sits on the digits */
+/* the price line */
 .pricetag{margin-top:30px;position:relative;display:flex;align-items:flex-end;flex-wrap:wrap;gap:30px 26px}
 .pricetag .amt{font-family:var(--display);font-weight:800;font-stretch:62%;font-size:clamp(6.5rem,32vw,11rem);line-height:.8;letter-spacing:-.03em;color:var(--ink)}
 .pricetag{min-height:7.2rem}
 .first5{margin-top:30px;font-family:var(--mono);font-size:.86rem;line-height:1.4;color:var(--ink);letter-spacing:.01em}
-.stamp{position:relative;flex:none;margin:0 0 4px 6px;display:block;font-family:var(--mono);font-weight:500;font-size:.92rem;line-height:1.3;letter-spacing:.05em;text-transform:uppercase;color:var(--amber-deep);background:var(--bone);
-  border:3px solid var(--amber-deep);outline:1px solid var(--amber-deep);outline-offset:-8px;padding:12px 15px 11px;max-width:12.4em;transform:rotate(-7deg);
-  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.6 1.9'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-.stamp b{font-weight:500;font-size:2em;line-height:1;margin-bottom:2px;display:block;letter-spacing:.02em}
-@keyframes slam{0%{opacity:0;transform:rotate(-14deg) scale(1.9)}60%{opacity:1;transform:rotate(-6deg) scale(.94)}80%{transform:rotate(-7.5deg) scale(1.03)}100%{opacity:1;transform:rotate(-7deg) scale(1)}}
-.motion .stamp{opacity:0}
-.motion .stamp.in{animation:slam .55s cubic-bezier(.3,.6,.3,1) .15s both}
 
 .flow{list-style:none;margin-top:34px;position:relative;padding-left:30px;--p:1;
   background:linear-gradient(var(--rule-paper),var(--rule-paper)) 6px 8px / 2px calc(100% - 30px) no-repeat}
@@ -447,7 +439,6 @@ footer{background:var(--ink);color:var(--mute);border-top:1px solid var(--rule)}
   .check-grid .flow{margin-top:8px}
   .pricetag .amt{font-size:clamp(8rem,13vw,12.5rem)}
   .pricetag{max-width:520px}
-  .stamp{font-size:1rem}
   .who{padding-block:96px}
   .who-grid{grid-template-columns:auto 1fr;gap:64px}
   .portrait-frame{width:380px}
@@ -578,7 +569,7 @@ html.lowh:not(.pin) .row{padding-top:4px}
       <a class="btn btn-amber" href="/book/">Book a free 20-minute intro call</a>
       <span class="or">Or email <a href="mailto:kevin@millwright.works?subject=AI%20Reality%20Check">kevin@millwright.works</a>. I answer every email myself, within one working day.</span>
     </div>
-    <p class="price">Then the Reality Check: $999. $499 for my first five clients.</p>
+    <p class="price">Then the Reality Check: $999. $499 for my next five clients.</p>
   </div>
 </div>
 
@@ -598,7 +589,7 @@ html.lowh:not(.pin) .row{padding-top:4px}
       </div>
       <div class="axis" aria-hidden="true">
         <span class="a1"><span>8 am</span><span>5 pm</span></span>
-        <span class="a2"><span>each tick is 5 hours</span><span class="bl">I build past 15&ndash;20 h a week</span></span>
+        <span class="a2"><span>each tick is 5 hours</span><span class="bl">Build line: 15&ndash;20 h a week</span></span>
       </div>
       <ol class="rows">
         <li class="row bd" data-job="0">
@@ -663,7 +654,7 @@ html.lowh:not(.pin) .row{padding-top:4px}
     <div class="step" data-stage="build"><div class="cap">
       <h2>One I build: new software.</h2>
       <p>Two I set up: existing tools, for a fixed price. One needs a tool you buy; I take no cut.</p>
-      <p>I build only when one job takes at least 15 to 20 hours a week by hand. Most weeks have none.</p>
+      <p>I recommend a build only when one job takes at least 15 to 20 hours a week by hand. Most weeks have none.</p>
       <p><a href="/worth-fixing/">Run one of your own jobs through the free calculator</a></p>
     </div></div>
   </div>
@@ -701,15 +692,15 @@ html.lowh:not(.pin) .row{padding-top:4px}
     <div class="rv">
       <h2 id="check-h">The AI Reality Check</h2>
       <p class="sub">For companies of 10 to 100 people.</p>
-      <p class="pricetag"><span class="amt">$999</span><span class="sr-only">, or </span><span class="stamp"><b>$0</b> if I can't find five hours a week</span></p>
-      <p class="first5">$499 for my first five clients.</p>
+      <p class="pricetag"><span class="amt">$999</span></p>
+      <p class="first5">$499 for my next five clients.</p>
     </div>
     <div>
       <ol class="flow">
         <li><span class="when">After the intro</span><b>A 45 to 60 minute call.</b><p>I walk your week with you. You prepare nothing.</p></li>
         <li><span class="when">Days later</span><b>A written report.</b><p>Every job I found, the arithmetic, and a verdict for each.</p></li>
         <li><span class="when">Then</span><b>A 30-minute call to walk through it.</b><p>The report is yours either way.</p></li>
-        <li><span class="when">Last</span><b>The invoice.</b><p>If I can't find at least five hours a week of manual work I can help you get rid of, you pay nothing.</p></li>
+        <li><span class="when">Last</span><b>A pay link, only if you say I found it.</b><p>If I can't find at least five hours a week of manual work I can help you get rid of, you pay nothing.</p></li>
       </ol>
       <p class="after">After the check, I put AI and automation in place: mostly tools you have or can buy, new software for the big jobs.</p>
       <div class="cta">
@@ -742,12 +733,12 @@ html.lowh:not(.pin) .row{padding-top:4px}
     <h2 id="faq-h" class="rv">Plain answers</h2>
     <div class="faq-list">
       <details><summary><span class="fq">What is the AI Reality Check?</span> <span class="fa">Two calls, one report</span></summary><p>Two calls and a written report. The report names each job I found, what it costs in hours, and one answer: stop doing it, buy a tool, have me set one up, build, or leave it alone.</p></details>
-      <details><summary><span class="fq">Who is it for?</span> <span class="fa">10 to 100 people</span></summary><p>Owners of companies with 10 to 100 people, especially on Microsoft 365. The check works whatever software you run.</p></details>
-      <details><summary><span class="fq">What does it cost?</span> <span class="fa">$999; $499 for my first five</span></summary><p>$999. $499 for my first five clients. Fixed, and invoiced after the review call, never on signing.</p></details>
-      <details><summary><span class="fq">What is the guarantee?</span> <span class="fa">Find five hours a week, or $0</span></summary><p>If I can't find at least five hours a week of manual work I can help you get rid of, you pay nothing. You judge that at the review call and keep the report either way.</p></details>
-      <details><summary><span class="fq">Do you build software?</span> <span class="fa">One job past 15&ndash;20 h a week</span></summary><p>Only when one job takes at least 15 to 20 hours a week by hand. Then I build it on Microsoft Power Platform: AI that works the routine cases and hands your people the exceptions. You own the source.</p></details>
+      <details><summary><span class="fq">Who is it for?</span> <span class="fa">10 to 100 people</span></summary><p>Owners of companies with 10 to 100 people. The check works whatever software you run.</p></details>
+      <details><summary><span class="fq">What does it cost?</span> <span class="fa">$999; $499 for my next five</span></summary><p>$999, fixed. $499 for my next five clients, in return for permission to describe the work. Nothing is paid on signing, and nothing at all unless you tell me, after reading the report, that I found the five hours. Then I send a pay link.</p></details>
+      <details><summary><span class="fq">What is the guarantee?</span> <span class="fa">Find five hours a week, or $0</span></summary><p>If I can't find at least five hours a week of manual work I can help you get rid of, you pay nothing. You judge that after reading the report, on the review call or by email, and keep the report either way. If my own count is under five, I don't ask.</p></details>
+      <details><summary><span class="fq">Do you build software?</span> <span class="fa">When one job passes 15&ndash;20 h a week</span></summary><p>I recommend one only when a job takes at least 15 to 20 hours a week by hand. Then I build AI that works the routine cases and hands your people the exceptions. I build on the platform your business already runs on, once I can monitor what I build there, and you own the source.</p></details>
       <details><summary><span class="fq">Where are you based?</span> <span class="fa">West metro Atlanta</span></summary><p>West metro Atlanta, Georgia. I work with companies locally and remotely.</p></details>
-      <details><summary><span class="fq">What happens to my data?</span> <span class="fa">Check: no access. Builds: your 365.</span></summary><p>The Reality Check needs no access to your systems. What I build lives in your own Microsoft 365, and I keep no copy of your data. If a job works better with an AI model outside Microsoft's, part of what it reads leaves that boundary, so I put that in writing first and your own admin switches it on, or it stays off.</p></details>
+      <details><summary><span class="fq">What happens to my data?</span> <span class="fa">No access. Call recorded, then deleted.</span></summary><p>I don't need access to your systems. I record our call, an AI tool drafts the report from it, and I review it before you see it. The recording and transcript are deleted 30 days after the review call. What I build lives in your own systems.</p></details>
       <details><summary><span class="fq">Do you do IT support?</span> <span class="fa">No</span></summary><p>No. No laptops, email accounts, passwords or networks.</p></details>
     </div>
   </div>
@@ -923,7 +914,7 @@ html.lowh:not(.pin) .row{padding-top:4px}
   }
 
   // ---- reveals ----
-  var rvs = Array.prototype.slice.call(document.querySelectorAll('.rv, .stamp'));
+  var rvs = Array.prototype.slice.call(document.querySelectorAll('.rv'));
   if (motion && hasIO) {
     var rio = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } });
