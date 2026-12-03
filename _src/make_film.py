@@ -36,7 +36,7 @@ FILM_SECONDS = 93          # the film's length, to the nearest second (93.46 s t
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOCK = os.path.join(ROOT, "_src", "film-block")
 SRC = os.path.join(ROOT, "index.html")
-FILMS = ("film-1080.mp4", "film-720.mp4")     # the film files in assets/, as film.html names them
+FILMS = ("film-1080-r4.mp4", "film-720-r4.mp4")     # the film files in assets/, as film.html names them
 
 # where the block sits in the home page: each piece goes immediately before its anchor
 CSS_ANCHOR = "/* ---------- paper sections ---------- */"
