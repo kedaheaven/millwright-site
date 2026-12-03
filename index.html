@@ -370,8 +370,10 @@ html:not(.pin) .axis .a1,html:not(.pin) .day,html:not(.pin) .dayhrs{display:none
 .motion .rv:focus-within{opacity:1;transform:none;transition:none}
 
 /* ---------- the film: the example week, filmed ---------- */
-/* Nothing of the film is fetched until the reader presses play. Without the script the browser's own
-   controls sit on the still; with it the still carries one button, and the controls arrive with the film. */
+/* Nothing of the film is fetched until the reader presses play, and its still only as the film nears the
+   screen (the frame keeps its 16:9 shape meanwhile, so nothing moves when the still arrives). Without the script
+   the browser's own controls sit on the still; with it the still carries one button, and the controls arrive
+   with the film. */
 .film{background:var(--ink);padding-bottom:64px}
 .film-head{padding-top:30px;border-top:1px solid var(--rule)}
 .film h2{font-size:clamp(2.2rem,8.6vw,3.4rem);line-height:.94;color:var(--bone)}
@@ -775,8 +777,9 @@ html.lowh:not(.pin) .row{padding-top:4px}
     </div>
     <div class="film-box">
       <div class="film-frame">
-        <img src="/assets/film-poster.jpg" width="1920" height="1080" alt="" loading="lazy" decoding="async">
-        <video controls playsinline preload="none" poster="/assets/film-poster.jpg" aria-label="The example week as a short film: 1 minute 33 seconds, with sound and captions">
+        <img data-src="/assets/film-poster.jpg" width="1920" height="1080" alt="" decoding="async">
+        <noscript><img src="/assets/film-poster.jpg" width="1920" height="1080" alt=""></noscript>
+        <video controls playsinline preload="none" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" aria-label="The example week as a short film: 1 minute 33 seconds, with sound and captions">
           <source src="/assets/film-720.mp4" type="video/mp4" media="(max-width: 899px)">
           <source src="/assets/film-1080.mp4" type="video/mp4">
         </video>
@@ -1581,6 +1584,23 @@ html.lowh:not(.pin) .row{padding-top:4px}
 (function () {
   var box = document.getElementById('film');
   var v = box && box.querySelector('video'), btn = box && box.querySelector('.film-play');
+  // The still is not fetched with the page. It waits, without an address, until the film is within two screens of
+  // the reader (or the page is printed), and is fetched then, once. Until then the film's own poster is one clear pixel
+  // (a film with no poster at all gets a grey ground from the browser, which would hide the still lying under it).
+  // When the still is in, the film wears it as its poster as well: the same picture again, not a second fetch.
+  // Without this script the still is the one in <noscript>, fetched with the page.
+  var still = box && box.querySelector('img[data-src]');
+  if (still) {
+    var fetchStill = function () { if (!still.getAttribute('src')) still.src = still.getAttribute('data-src'); };
+    still.addEventListener('load', function () { if (v) v.poster = still.src; });
+    window.addEventListener('beforeprint', fetchStill);
+    if ('IntersectionObserver' in window) {
+      var near = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { fetchStill(); near.disconnect(); } });
+      }, { rootMargin: '200% 0px' });
+      near.observe(still);
+    } else fetchStill();
+  }
   if (!v || !btn || !v.play) return;
   var started = false;
   v.controls = false;

@@ -1,6 +1,8 @@
 /* ---------- the film: the example week, filmed ---------- */
-/* Nothing of the film is fetched until the reader presses play. Without the script the browser's own
-   controls sit on the still; with it the still carries one button, and the controls arrive with the film. */
+/* Nothing of the film is fetched until the reader presses play, and its still only as the film nears the
+   screen (the frame keeps its 16:9 shape meanwhile, so nothing moves when the still arrives). Without the script
+   the browser's own controls sit on the still; with it the still carries one button, and the controls arrive
+   with the film. */
 .film{background:var(--ink);padding-bottom:64px}
 .film-head{padding-top:30px;border-top:1px solid var(--rule)}
 .film h2{font-size:clamp(2.2rem,8.6vw,3.4rem);line-height:.94;color:var(--bone)}

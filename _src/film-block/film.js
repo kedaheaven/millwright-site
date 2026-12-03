@@ -6,6 +6,23 @@
 (function () {
   var box = document.getElementById('film');
   var v = box && box.querySelector('video'), btn = box && box.querySelector('.film-play');
+  // The still is not fetched with the page. It waits, without an address, until the film is within two screens of
+  // the reader (or the page is printed), and is fetched then, once. Until then the film's own poster is one clear pixel
+  // (a film with no poster at all gets a grey ground from the browser, which would hide the still lying under it).
+  // When the still is in, the film wears it as its poster as well: the same picture again, not a second fetch.
+  // Without this script the still is the one in <noscript>, fetched with the page.
+  var still = box && box.querySelector('img[data-src]');
+  if (still) {
+    var fetchStill = function () { if (!still.getAttribute('src')) still.src = still.getAttribute('data-src'); };
+    still.addEventListener('load', function () { if (v) v.poster = still.src; });
+    window.addEventListener('beforeprint', fetchStill);
+    if ('IntersectionObserver' in window) {
+      var near = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { fetchStill(); near.disconnect(); } });
+      }, { rootMargin: '200% 0px' });
+      near.observe(still);
+    } else fetchStill();
+  }
   if (!v || !btn || !v.play) return;
   var started = false;
   v.controls = false;
