@@ -11,16 +11,32 @@
   // (a film with no poster at all gets a grey ground from the browser, which would hide the still lying under it).
   // When the still is in, the film wears it as its poster as well: the same picture again, not a second fetch.
   // Without this script the still is the one in <noscript>, fetched with the page.
+  // "Within two screens" is only asked once the reader has scrolled. For its first moments the page is shorter than
+  // it will be (the example week takes its full length when the typefaces are in), and the film is then close
+  // enough to the top to look near when it is not. A page that has not been scrolled fetches the still only if the
+  // frame itself is on the screen (a very tall window, or a link straight to the film).
   var still = box && box.querySelector('img[data-src]');
   if (still) {
     var fetchStill = function () { if (!still.getAttribute('src')) still.src = still.getAttribute('data-src'); };
     still.addEventListener('load', function () { if (v) v.poster = still.src; });
     window.addEventListener('beforeprint', fetchStill);
     if ('IntersectionObserver' in window) {
-      var near = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { fetchStill(); near.disconnect(); } });
-      }, { rootMargin: '200% 0px' });
-      near.observe(still);
+      var watch = function (margin) {
+        var o = new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { fetchStill(); o.disconnect(); } });
+        }, { rootMargin: margin });
+        o.observe(still);
+      };
+      watch('0px');
+      var scrolled = false;
+      var onScroll = function () {
+        if (scrolled || !(window.pageYOffset > 0)) return;
+        scrolled = true;
+        window.removeEventListener('scroll', onScroll);
+        watch('200% 0px');
+      };
+      window.addEventListener('scroll', onScroll);
+      onScroll();
     } else fetchStill();
   }
   if (!v || !btn || !v.play) return;
